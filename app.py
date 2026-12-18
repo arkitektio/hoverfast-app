@@ -37,6 +37,7 @@ from mikro.arkitekt.specs import (
 
 from hoverfast_app.measure import nucleus_table
 from hoverfast_app.segment import Predict, segment, to_uint8_rgb
+from mikro.scalars import DerivationKey
 
 # The version of the app. A release is the commit tagged with it (v1.2.3).
 __version__ = "0.2.13"
@@ -170,10 +171,10 @@ def segment_nuclei(
     else:
         edge = image.derive_projection(list(space_axes), value_relation=ValueRelation.CATEGORIZED)
     # No histogram anchor: contrast limits mean nothing for object ids.
-    mask = mikro.create_array_dataset(
+    mask = mikro.create_derived_array_dataset(
         data=xr.DataArray(labels, dims=space_axes),
         scales=[],
-        name=f"HoverFast nuclei of {image.name}" if image.name else "HoverFast nuclei",
+        key=DerivationKey("nuclei"),
         axes=image.carried_axes(space_axes),
         anchors=[],
         derived_from=[edge],
@@ -183,8 +184,13 @@ def segment_nuclei(
     mask.intrinsic_system.stage(name="Default")
 
     task.progress(95, "Uploading measurements")
-    table = mikro.create_table_dataset(
-        name=f"{mask.name} measurements",
+    table = mikro.create_derived_table_dataset(
+        key=DerivationKey("measurements"),
+        derived_from=[
+            mask.lens().derive(
+                kind="UNMAPPABLE", value_relation=ValueRelation.MEASURED, reason="per nucleus"
+            )
+        ],
         data=nucleus_table(labels, pixel_size_um),
         columns=[
             # An INDEX axis identified by the mask: the table is what its ids are.
