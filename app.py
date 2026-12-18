@@ -40,7 +40,7 @@ from hoverfast_app.segment import Predict, segment, to_uint8_rgb
 from mikro.scalars import DerivationKey
 
 # The version of the app. A release is the commit tagged with it (v1.2.3).
-__version__ = "0.2.13"
+__version__ = "0.2.14"
 
 # The app is a declaration: who it is and what it offers.
 # `arkitekt run` finds it in this module (as `app`) and runs it; so does

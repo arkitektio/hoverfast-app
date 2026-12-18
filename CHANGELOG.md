@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.2.14 (2026-12-18)
+
+### Bug Fixes
+
+- The nuclei carry a key and their measurements are derived from them (MEASURED), on arkitekt 19.9,
+  rekuest 19.7 and mikro 16.2
+  ([`e92f921`](https://github.com/arkitektio/hoverfast-app/commit/e92f92126e644056e3e4ed89b2653fe6fb6e01c1))
+
+
 ## v0.2.13 (2026-11-25)
 
 ### Bug Fixes
